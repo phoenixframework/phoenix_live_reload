@@ -102,6 +102,8 @@ Both the `caller` and `definition` keys are required. Calling `enableEditorShort
 let keyDown
 window.addEventListener("keydown", e => keyDown = e.key)
 window.addEventListener("keyup", e => keyDown = null)
+// The editor takes the focus while the key is still held, so its keyup never arrives
+window.addEventListener("blur", e => keyDown = null)
 window.addEventListener("click", e => {
   if(keyDown === "c"){
     e.preventDefault()
