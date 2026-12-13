@@ -35,10 +35,14 @@ defmodule Phoenix.LiveReloader do
 
     * `:notify` - a keyword list of topics pointing to a list of patterns.
       A message of the form `{:phoenix_live_reload, topic, path}` will be
-      broadcast on the topic whenever file in the list of patterns changes.
+      broadcast on the topic whenever a file in the list of patterns changes.
 
     * `:debounce` - an integer in milliseconds to wait before sending
       live reload events to the browser. Defaults to `0`.
+
+    * `:interval` - an integer in milliseconds to wait in the browser, after
+      receiving a live reload event, before reloading the page or the
+      stylesheets. Defaults to `100`.
 
     * `:iframe_attrs` - attrs to be given to the iframe injected by
       live reload. Expects a keyword list of atom keys and string values.
